@@ -1,0 +1,8 @@
+# generated
+.next
+next-env.d.ts
+pnpm-lock.yaml
+
+# prose: content and docs are written by hand
+*.md
+*.mdx

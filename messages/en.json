@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "blog": "Blog",
+    "skipToContent": "Skip to content"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "stats": {
+    "projects": "{count, plural, one {# project} other {# projects}}"
+  },
+  "profile": {
+    "resume": "Résumé"
+  },
+  "profiles": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "telegram": "Telegram",
+    "email": "Email",
+    "website": "Website"
+  },
+  "about": {
+    "title": "About",
+    "skills": "Tech stack",
+    "journey": "My journey"
+  },
+  "work": {
+    "title": "Projects",
+    "description": "Open-source tools I build and maintain.",
+    "all": "All projects"
+  },
+  "experience": {
+    "title": "Experience",
+    "description": "Roles and teams, most recent first.",
+    "present": "Present"
+  },
+  "writing": {
+    "title": "Writing",
+    "description": "Notes on the tools I build and the decisions behind them.",
+    "all": "All posts"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "cta": {
+      "github": "My GitHub",
+      "linkedin": "Connect on LinkedIn",
+      "x": "Message on X",
+      "telegram": "Message on Telegram",
+      "email": "Send an email",
+      "website": "Visit the website"
+    }
+  },
+  "project": {
+    "featured": "Main project",
+    "live": "Website",
+    "source": "Source",
+    "stack": "Stack",
+    "liveFor": "Website of {name}",
+    "sourceFor": "Source of {name}",
+    "status": {
+      "active": "Active",
+      "beta": "Beta",
+      "archived": "Archived"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Products and open-source tools I build and maintain.",
+    "empty": "No projects yet."
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "Notes on the tools I build and the decisions behind them.",
+    "back": "All posts",
+    "newer": "Newer post",
+    "older": "Older post",
+    "toc": "On this page",
+    "share": "Share",
+    "copied": "Link copied",
+    "tags": "Tags",
+    "allTags": "All tags",
+    "taggedTitle": "Tagged “{tag}”",
+    "taggedDescription": "Posts tagged {tag}.",
+    "tagsDescription": "Every topic across the blog.",
+    "readingTime": "{minutes, number} min read",
+    "posts": "{count, plural, one {# post} other {# posts}}",
+    "rss": "RSS feed",
+    "empty": "No posts yet."
+  },
+  "footer": {
+    "source": "Source",
+    "pages": "Pages"
+  },
+  "agents": {
+    "full": "Every page of the site in one Markdown file.",
+    "sitemap": "Sitemap",
+    "languages": "Other languages"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for was moved, renamed, or never existed.",
+    "home": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not load. Try again, or reload the page.",
+    "retry": "Try again"
+  }
+}

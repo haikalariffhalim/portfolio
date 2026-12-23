@@ -1,0 +1,22 @@
+# One file per project, read by the home page and /projects.
+# Fields: `projectSchema` in src/lib/projects.ts.
+name: dimah-s3
+description: >-
+  A full-stack S3 toolkit for the React ecosystem. The server signs each upload,
+  the browser sends the file straight to the bucket, and credentials never leave
+  the backend.
+# Square image in public/. Without one, the card shows the first letter.
+logo: /logos/dimah-s3.svg
+# The main project: a full-width card at the top of the projects.
+featured: true
+order: 1
+# Blog posts with this tag show the project's logo.
+tag: dimah-s3
+links:
+  live: https://s3.dimah.dev
+  repository: https://github.com/dimah-kz/dimah-s3
+stack:
+  - AWS SDK v3
+  - React
+  - Node.js
+  - shadcn/ui
