@@ -1,0 +1,100 @@
+---
+title: "TypeScript tips: small habits that catch bugs early"
+description: A few TypeScript habits I use in daily work. Each one is small, and each one stops a class of bugs before the code runs.
+date: 2026-12-24
+tags: [TypeScript]
+---
+
+TypeScript only helps when it knows enough about your values. These habits give it more to work with. They are easy to add to an existing codebase, one file at a time.
+
+## Turn on the strict options
+
+Start with `"strict": true` in `tsconfig.json`. It turns on several checks at once, including strict null checks. Two more options are worth trying:
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  }
+}
+```
+
+`noUncheckedIndexedAccess` makes an array read return `T | undefined`, because an index can point past the end. `exactOptionalPropertyTypes` stops `undefined` from being passed to a property that is optional but not nullable. Both options can surface old bugs in a large project, so turn them on one package at a time.
+
+## Use `unknown` at the edges
+
+`any` turns off type checking for every value it touches. `unknown` does the opposite: it accepts any value, but you must check the value before you use it.
+
+```ts
+async function loadUser(id: string): Promise<User> {
+  const response = await fetch(`/api/users/${id}`);
+  const data: unknown = await response.json();
+  return parseUser(data);
+}
+```
+
+`response.json()` returns `any` in the standard fetch types. Annotating the result as `unknown` forces `parseUser()` to prove the shape. After that, the rest of the code gets a real `User` type.
+
+## Use `satisfies` to check a value without widening it
+
+A type annotation replaces the inferred type. The `satisfies` operator checks the value against a type and keeps the narrower inferred type.
+
+```ts
+const routes = {
+  home: "/",
+  blog: "/blog",
+  projects: "/projects",
+} satisfies Record<string, `/${string}`>;
+
+type RouteName = keyof typeof routes; // "home" | "blog" | "projects"
+```
+
+The compiler checks every value, and `RouteName` is still a union of the three keys. This is useful for route maps, permission lists, and config objects.
+
+## Use `as const` for literal lists
+
+A plain array widens to `string[]`. `as const` keeps the literals, so the union comes from the data itself.
+
+```ts
+const roles = ["owner", "admin", "member"] as const;
+
+type Role = (typeof roles)[number];
+// "owner" | "admin" | "member"
+```
+
+Now you can use `roles` at runtime and `Role` in types. Add a role to the list, and the union changes with it. Any `Record<Role, ...>` that misses the new role stops compiling.
+
+## Derive types instead of repeating them
+
+When two types describe the same data, they drift apart. Utility types keep one source of truth.
+
+```ts
+interface Project {
+  slug: string;
+  name: string;
+  order: number;
+  description: string;
+}
+
+type ProjectCard = Pick<Project, "slug" | "name" | "description">;
+type ProjectInput = Omit<Project, "slug">;
+type ProjectMap = Record<Project["slug"], Project>;
+```
+
+`Pick`, `Omit`, `Partial`, `Required`, `ReturnType`, and `Awaited` cover most cases. If you need a type from a function, use `ReturnType<typeof getUser>` instead of writing it again.
+
+## Keep promises awaited
+
+A missing `await` is a common bug when the result is passed to something that accepts `Promise` or a value. Let the compiler find it. Enable `@typescript-eslint/no-floating-promises` in ESLint, or call `void` only when you truly mean to ignore the result.
+
+```ts
+// The compiler and lint both flag this when the promise is floating
+saveUser(user);
+
+// Be explicit when you do not wait for the result
+void saveUser(user);
+```
+
+Nothing here needs a new framework or a large rewrite. Enable one option, replace one `any`, and add one `satisfies`. Each change makes the next bug harder to write.

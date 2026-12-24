@@ -39,7 +39,7 @@
   },
   "writing": {
     "title": "Writing",
-    "description": "Notes on my projects and work.",
+    "description": "Notes on web development, cloud, and TypeScript.",
     "all": "All posts"
   },
   "contact": {
@@ -73,7 +73,7 @@
   },
   "blog": {
     "title": "Blog",
-    "description": "Notes on my projects and work.",
+    "description": "Notes on web development, cloud, and TypeScript.",
     "back": "All posts",
     "newer": "Newer post",
     "older": "Older post",

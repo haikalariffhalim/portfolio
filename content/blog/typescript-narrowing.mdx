@@ -1,0 +1,127 @@
+---
+title: "TypeScript narrowing: discriminated unions and exhaustive checks"
+description: Model a screen as a few named states, then let TypeScript make sure no state is left out.
+date: 2026-12-21
+tags: [TypeScript]
+---
+
+Most UI bugs are missing states. You handle loading and success, then a request fails and the error case shows nothing. TypeScript can find that mistake for you if the data is shaped to make it visible.
+
+## Booleans hide states
+
+This type looks simple, but it allows impossible combinations:
+
+```ts
+interface RequestState {
+  isLoading: boolean;
+  data?: string[];
+  error?: string;
+}
+```
+
+Nothing stops a value where `isLoading` is `true` and `error` is set at once. Every component that reads this type has to guess what the flags mean.
+
+## Use one union of named states
+
+A discriminated union gives each state a literal field, called the discriminant. Each branch carries only the data it needs.
+
+```ts
+type Result =
+  | { status: "loading" }
+  | { status: "success"; data: string[] }
+  | { status: "error"; message: string };
+```
+
+Now a value has exactly one status. On the `success` branch, `data` exists and `error` does not exist at all. TypeScript narrows the type inside an `if` or a `switch`:
+
+```ts
+function render(result: Result): string {
+  switch (result.status) {
+    case "loading":
+      return "Loading…";
+    case "success":
+      return result.data.join(", ");
+    case "error":
+      return result.message;
+  }
+}
+```
+
+## Make the compiler check every case
+
+The function above works today, but a new state added to `Result` would return nothing, and the compiler would not warn you. Add an `assertNever` helper in the default branch.
+
+```ts
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${JSON.stringify(value)}`);
+}
+
+function render(result: Result): string {
+  switch (result.status) {
+    case "loading":
+      return "Loading…";
+    case "success":
+      return result.data.join(", ");
+    case "error":
+      return result.message;
+    default:
+      return assertNever(result);
+  }
+}
+```
+
+If every case is handled, `result` is `never` at the default branch, so the call compiles. If you add a `"paused"` state and forget to handle it, `result` still has type `{ status: "paused" }`, and `assertNever` refuses it. The build fails at the exact place you need to fix.
+
+The same pattern works in React:
+
+```tsx
+function Results({ result }: { result: Result }) {
+  switch (result.status) {
+    case "loading":
+      return <Spinner />;
+    case "success":
+      return <List items={result.data} />;
+    case "error":
+      return <p>{result.message}</p>;
+    default:
+      return assertNever(result);
+  }
+}
+```
+
+## Narrow values from outside your code
+
+Data from `fetch`, a form, or a webhook starts as `unknown`. Write a small guard with a `value is Type` return type, then use the narrowed value normally.
+
+```ts
+interface User {
+  id: string;
+  role: "owner" | "admin" | "member";
+}
+
+function isUser(value: unknown): value is User {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.id === "string" &&
+    (candidate.role === "owner" ||
+      candidate.role === "admin" ||
+      candidate.role === "member")
+  );
+}
+
+export async function getUser(id: string): Promise<User> {
+  const response = await fetch(`/api/users/${id}`);
+  const data: unknown = await response.json();
+  if (!isUser(data)) throw new Error("Invalid user payload");
+  return data;
+}
+```
+
+The `as Record<string, unknown>` inside the guard is a local detail. Callers never see it; they only see a safe `User` once the check passes.
+
+## Avoid `as` in application code
+
+A type assertion tells the compiler to trust you. It is right when you know more than the compiler, and wrong when you are trying to silence an error. If you need `as` to turn `unknown` into a domain type, write a guard instead. Reserve assertions for places that are already checked by a test or an external contract.
+
+The rule is simple: let the shape of your data explain which states are possible, and let the compiler check the rest.

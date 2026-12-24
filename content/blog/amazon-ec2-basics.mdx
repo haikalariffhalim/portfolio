@@ -1,0 +1,90 @@
+---
+title: "Amazon EC2 basics: instances, security groups, and cost control"
+description: How EC2 instances fit together with AMIs, EBS volumes, and security groups, plus simple habits that keep the monthly bill low.
+date: 2026-12-15
+tags: [AWS, Amazon EC2]
+---
+
+Amazon Elastic Compute Cloud (EC2) gives you virtual servers in AWS. You pick an image, an instance size, and a network, and the instance starts in a few minutes. You manage the operating system and the software on it. These are the pieces you meet first.
+
+## An instance starts from an AMI
+
+An **Amazon Machine Image (AMI)** is the template for the server: the operating system and any software baked in. You can use an AWS-provided image, such as Amazon Linux or Ubuntu, or build your own. A **key pair** gives you SSH access to the instance at launch.
+
+The **instance type** sets CPU, memory, network, and storage. Families cover different jobs:
+
+- **General purpose** (`t`, `m`): web servers, small apps, and development machines.
+- **Compute optimized** (`c`): CPU-heavy work such as batch jobs and encoding.
+- **Memory optimized** (`r`, `x`): caches, databases, and in-memory processing.
+- **Storage optimized** (`i`, `d`): fast local disks and high disk throughput.
+- **Accelerated computing** (`p`, `g`): GPUs for machine learning and graphics.
+
+Start small. A medium instance that runs at 30% CPU is easier to explain than an oversized one that sits idle.
+
+## Storage: EBS and instance store
+
+An instance has two kinds of disk:
+
+- **Amazon EBS** is network storage attached to the instance. It survives a stop and can be detached and reattached. Most workloads use EBS, such as gp3 volumes.
+- **Instance store** is a disk on the host. It is faster and is lost when the instance stops or terminates. Use it only for temporary data such as scratch files.
+
+A **stop** keeps the EBS volume and its data. A **terminate** deletes the instance and, by default, its root volume. Check the "delete on termination" setting before you terminate a server with data you need.
+
+## Security groups are the firewall
+
+A **security group** controls traffic to and from an instance. It is stateful: if you allow an inbound request, the reply is allowed automatically. You can only add allow rules, not deny rules.
+
+Keep these rules tight:
+
+- Do not open port 22 (SSH) to `0.0.0.0/0`. Allow only your own IP, or skip SSH and use AWS Systems Manager Session Manager.
+- Open web ports (80 and 443) to the internet only on instances that serve the public.
+- Put databases and internal services in private subnets with no public IP, and allow traffic only from the security group of the app server.
+- Open a separate security group for each role instead of one shared group.
+
+You connect over SSH like this:
+
+```bash
+ssh -i my-key.pem ec2-user@203.0.113.10
+```
+
+The username depends on the AMI. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`.
+
+## Use user data to set up the server
+
+When you launch an instance, **user data** is a script that runs on first boot. It saves you from clicking through the same setup steps each time:
+
+```bash
+#!/bin/bash
+dnf update -y
+dnf install -y nginx
+systemctl enable --now nginx
+```
+
+Keep the script short and idempotent. For anything more complex, build an AMI or use infrastructure as code such as Terraform or AWS CloudFormation.
+
+## Understand what costs money
+
+EC2 has several pricing options:
+
+- **On-Demand** is the default. You pay by the second for running instances, with no commitment.
+- **Savings Plans and Reserved Instances** lower the price when you commit to steady usage for a fixed term.
+- **Spot Instances** use spare capacity and cost much less, but AWS can interrupt them with a short warning. Good for batch jobs and CI runners, not for stateful servers.
+
+Habits that keep the bill down:
+
+- Stop development and test instances when the day ends. A stopped instance does not bill for compute, but its EBS volumes still bill for storage.
+- Set an AWS Budgets alert at a small amount so a forgotten instance tells you early.
+- Start with default Amazon CloudWatch metrics and check CPU and network. If CPU stays under 10%, use a smaller instance.
+- Delete unattached EBS volumes, old AMIs, and snapshots you no longer need.
+- Note that a public IPv4 address on a running instance has its own charge. Put internal services behind a load balancer or in private subnets where they do not need one.
+
+## A simple checklist before you create one
+
+1. Pick the region close to your users.
+2. Pick an AMI and a small instance type.
+3. Put the instance in a public subnet only if it must be public.
+4. Attach a security group with one or two narrow rules.
+5. Add user data for the basic setup.
+6. Set a budget alert.
+
+That covers a basic server. From there, the next steps are an Application Load Balancer, Auto Scaling, and CloudWatch alarms for production work.

@@ -1,0 +1,103 @@
+---
+title: "Amazon S3 basics: buckets, objects, and presigned URLs"
+description: What an S3 bucket holds, how keys work, and how a presigned URL lets the browser upload a file without your server in the middle.
+date: 2026-12-18
+tags: [AWS, Amazon S3]
+---
+
+Amazon Simple Storage Service (S3) is object storage. You put files in it and get them back later. It is a good place for uploads, images, backups, logs, and static sites. These are the parts I find matter most when you start with it.
+
+## Buckets and objects
+
+A **bucket** is a container with a name that must be unique across all AWS accounts, in a chosen region. An **object** is a file inside the bucket. Each object has a key, its full name inside the bucket, and some metadata such as its content type and size.
+
+Keys look like paths, for example `uploads/2026/avatar.png`. S3 does not have real folders. The slashes are only part of the name, though the console and many tools show prefixes as folders. That means you can list objects that start with a prefix, but you cannot rename a prefix in one step. Renaming is a copy and a delete.
+
+A few things to know about buckets:
+
+- A bucket lives in one region. Pick one near your users, for example `ap-southeast-1` for Singapore.
+- Names are lowercase letters, numbers, hyphens, and periods. Avoid periods so the bucket works over HTTPS without certificate issues.
+- A bucket name is global. A name like `images` is taken; use a project prefix.
+
+## Keep buckets private by default
+
+New buckets block public access by default. Keep it that way unless you host a public website. Instead of making the bucket public, hand out short-lived access.
+
+- **Block Public Access** blocks any policy that would make the bucket or its objects public. Leave it on for app uploads.
+- **Bucket policies and IAM policies** decide who can call which actions on which keys. Follow the least privilege rule: allow only `s3:GetObject` and `s3:PutObject` on the prefix a user needs.
+- **Access control lists (ACLs)** are disabled on new buckets. Modern setups use policies, not ACLs.
+- **Encryption** is on by default with server-side encryption using Amazon S3 managed keys (SSE-S3). For more control, use AWS KMS keys (SSE-KMS).
+- **Versioning** keeps old copies of an object. It protects against overwrites and deletes, and it costs storage for each version.
+- **Lifecycle rules** move old objects to a cheaper storage class or delete them after a set number of days.
+
+## Presigned URLs let the browser upload directly
+
+If the browser sends a file to your server and the server forwards it to S3, your server stays busy for the length of the transfer. A presigned URL removes that hop. Your server creates a URL that allows one operation on one key for a short time, and the browser sends the file straight to S3.
+
+The flow:
+
+1. The browser asks your server for an upload URL.
+2. The server checks the session and the file rules, chooses a key, and signs a `PUT` request.
+3. The browser sends the file to S3 with that URL.
+4. The server or a webhook records the object key.
+
+Here is the signing step with the AWS SDK for JavaScript v3:
+
+```ts
+import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+const s3 = new S3Client({ region: "ap-southeast-1" });
+
+export async function createUploadUrl(key: string) {
+  const command = new PutObjectCommand({
+    Bucket: process.env.S3_BUCKET!,
+    Key: key,
+    ContentType: "image/png",
+  });
+
+  return getSignedUrl(s3, command, { expiresIn: 300 });
+}
+```
+
+The browser then sends the file with `fetch`:
+
+```ts
+await fetch(uploadUrl, {
+  method: "PUT",
+  headers: { "Content-Type": "image/png" },
+  body: file,
+});
+```
+
+Points to watch:
+
+- The access key never leaves the server. The URL contains a signature, not your credentials.
+- Keep the expiry short, in minutes for uploads. A presigned URL is a temporary credential and anyone with it can use it until it expires.
+- Send the same `Content-Type` header that you signed.
+- The bucket needs a CORS rule that allows `PUT` from your site's origin. You can also allow `GET` and `HEAD` if the browser loads the file directly.
+- Sign only the operation the user needs. A URL for `PutObject` cannot read or delete anything.
+
+For private downloads, sign a `GetObjectCommand` the same way. If the files must be public, put a CDN such as Amazon CloudFront in front of the bucket and keep the bucket private.
+
+## Use the CLI for quick checks
+
+The AWS CLI is the fastest way to inspect a bucket while you build:
+
+```bash
+aws s3 ls s3://my-bucket/uploads/
+aws s3 cp ./avatar.png s3://my-bucket/uploads/avatar.png
+aws s3 rm s3://my-bucket/uploads/avatar.png
+```
+
+Watch the trailing slash on `s3://` paths. It decides whether the command copies one object or the contents of a "folder".
+
+## Pick a storage class that fits
+
+S3 Standard is the default and fits data you read often. Other classes trade retrieval speed for a lower price:
+
+- **S3 Intelligent-Tiering** moves objects between tiers as access changes. Good when the pattern is unknown.
+- **S3 Standard-IA** and **One Zone-IA** cost less to store and charge a retrieval fee. Use them for backups and older files.
+- **S3 Glacier Instant Retrieval**, **Glacier Flexible Retrieval**, and **Glacier Deep Archive** cost the least and take longer to retrieve. Use them for archives.
+
+Lifecycle rules can move objects to these classes automatically. Set a rule for logs or old uploads on day one, and the bill stays predictable.
