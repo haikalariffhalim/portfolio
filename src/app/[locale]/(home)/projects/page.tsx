@@ -5,7 +5,7 @@ import {
   PageHeader,
   SectionHeader,
 } from "@/components/layout/section";
-import { ProjectGrid } from "@/components/project-card";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { getExperience } from "@/lib/experience";
@@ -41,7 +41,7 @@ export default async function ProjectsPage() {
       />
       <Container className="flex flex-col gap-16 pt-8 pb-20 sm:pt-10">
         {projects.length > 0 ? (
-          <ProjectGrid projects={projects} detailed />
+          <ProjectShowcase projects={projects} />
         ) : (
           <Empty className="border">
             <EmptyHeader>

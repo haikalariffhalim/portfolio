@@ -17,6 +17,17 @@ export const projectSchema = z.object({
     .string()
     .startsWith("/", "A path in `public/`, starting with `/`.")
     .optional(),
+  /**
+   * Image shown on `/projects`: a path in `public/`, such as
+   * `/thumbnails/my-video.jpg`, or an image URL. Without one, a YouTube
+   * `links.live` gives the video's thumbnail; other projects show the logo.
+   */
+  thumbnail: z
+    .union([
+      z.string().startsWith("/", "A path in `public/`, starting with `/`."),
+      z.url(),
+    ])
+    .optional(),
   /** A badge next to the name. Leave it out for a project in normal use. */
   status: z.enum(["active", "beta", "archived"]).optional(),
   /** Featured projects come first, and the home page shows them before the rest. */

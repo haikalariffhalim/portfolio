@@ -55,6 +55,7 @@
   },
   "project": {
     "featured": "Main project",
+    "details": "More details",
     "live": "Website",
     "source": "Source",
     "stack": "Stack",

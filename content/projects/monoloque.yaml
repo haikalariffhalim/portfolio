@@ -2,6 +2,7 @@ name: Monoloque
 description: >-
   Short-form videos for Monoloque on TikTok, Reels, and Shorts, produced from
   scripting and storyboarding to hosting and editing.
+thumbnail: /thumbnails/monoloque.jpg
 order: 7
 links:
   live: https://www.tiktok.com/@monoloquerasmi
