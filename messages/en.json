@@ -24,12 +24,12 @@
   },
   "about": {
     "title": "About",
-    "skills": "Tech stack",
+    "skills": "Skills",
     "journey": "My journey"
   },
   "work": {
     "title": "Projects",
-    "description": "Open-source tools I build and maintain.",
+    "description": "Creative production and web application work.",
     "all": "All projects"
   },
   "experience": {
@@ -39,7 +39,7 @@
   },
   "writing": {
     "title": "Writing",
-    "description": "Notes on the tools I build and the decisions behind them.",
+    "description": "Notes on my projects and work.",
     "all": "All posts"
   },
   "contact": {
@@ -68,12 +68,12 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Products and open-source tools I build and maintain.",
+    "description": "Video production and web application projects.",
     "empty": "No projects yet."
   },
   "blog": {
     "title": "Blog",
-    "description": "Notes on the tools I build and the decisions behind them.",
+    "description": "Notes on my projects and work.",
     "back": "All posts",
     "newer": "Newer post",
     "older": "Older post",

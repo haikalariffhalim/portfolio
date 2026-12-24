@@ -22,8 +22,8 @@ export const ogColors = {
   border: "#e5e5e5",
   /** The guide lines, a step lighter than `--border`. */
   guide: "#ededed",
-  /** `--brand`, the gold of the avatar. */
-  brand: "#c09f00",
+  /** `--brand`, the red of the avatar. */
+  brand: "#c81e1e",
 } as const;
 
 const imageTypes: Record<string, string> = {
@@ -58,7 +58,7 @@ function titleSize(title: string, narrow: boolean) {
 }
 
 /**
- * `dimah-starter` stays on one line: a word with a hyphen is set `nowrap`.
+ * A hyphenated word stays on one line: it is set `nowrap`.
  * (The font subsets have no non-breaking hyphen glyph.)
  */
 function keepHyphens(text: string): ReactNode {

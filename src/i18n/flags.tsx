@@ -1,4 +1,4 @@
-import { type FlagComponent, IR, US } from "country-flag-icons/react/3x2";
+import { type FlagComponent, US } from "country-flag-icons/react/3x2";
 import type { Locale } from "./locales";
 
 /**
@@ -8,5 +8,4 @@ import type { Locale } from "./locales";
  */
 export const flags: Record<Locale, FlagComponent> = {
   en: US,
-  fa: IR,
 };

@@ -362,7 +362,7 @@ export async function llmsTxt(locale: Locale): Promise<string> {
   );
   const projects = getProjects(locale);
   const posts = postsIn(locale);
-  const others = locales.filter((item) => item !== locale);
+  const others = locales.filter((item) => item !== locale) as Locale[];
 
   const line = (page: MarkdownPage) => {
     const title = page.path === "/" ? t("nav.home") : page.title;

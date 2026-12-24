@@ -4,9 +4,7 @@ import { markdownRoute, markdownUrl, pagePath } from "./markdown-url";
 describe("markdownUrl", () => {
   it("adds .md to a page, and uses index.md for a home page", () => {
     expect(markdownUrl("/", "en")).toBe("/index.md");
-    expect(markdownUrl("/", "fa")).toBe("/fa/index.md");
     expect(markdownUrl("/blog/post", "en")).toBe("/blog/post.md");
-    expect(markdownUrl("/blog/post", "fa")).toBe("/fa/blog/post.md");
   });
 
   it("ignores a trailing slash", () => {
@@ -17,7 +15,7 @@ describe("markdownUrl", () => {
 describe("markdownRoute", () => {
   it("names the internal route with its language", () => {
     expect(markdownRoute("/", "en")).toBe("/en/llms.mdx/index");
-    expect(markdownRoute("/blog/post", "fa")).toBe("/fa/llms.mdx/blog/post");
+    expect(markdownRoute("/blog/post", "en")).toBe("/en/llms.mdx/blog/post");
   });
 });
 

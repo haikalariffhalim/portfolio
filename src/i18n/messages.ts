@@ -10,7 +10,6 @@ export type Messages = typeof en;
  */
 const loaders = {
   en: () => import("../../messages/en.json"),
-  fa: () => import("../../messages/fa.json"),
 } satisfies Record<Locale, () => Promise<{ default: Messages }>>;
 
 export async function loadMessages(locale: Locale): Promise<Messages> {

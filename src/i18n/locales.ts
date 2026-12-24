@@ -25,12 +25,6 @@ export const localeConfig = {
     /** Open Graph locale. */
     ogLocale: "en_US",
   },
-  fa: {
-    label: "فارسی",
-    short: "فا",
-    dir: "rtl",
-    ogLocale: "fa_IR",
-  },
 } as const satisfies Record<
   string,
   { label: string; short: string; dir: "ltr" | "rtl"; ogLocale: string }

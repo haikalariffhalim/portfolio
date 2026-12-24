@@ -23,25 +23,6 @@ const translations = contentI18n
   .extend(uiTranslations())
   .add({
     en: { displayName: localeConfig.en.label },
-    fa: {
-      displayName: localeConfig.fa.label,
-      "On this page(table of contents)": "در این صفحه",
-      "No Headings(table of contents)": "بدون سرفصل",
-      "Table of Contents(inline table of contents)": "فهرست مطالب",
-      "Toggle Menu(home layout header)(aria-label)": "باز و بسته کردن منو",
-      "Toggle Theme(theme switcher)(aria-label)": "تغییر پوسته",
-      "Light(theme switcher)(aria-label)": "روشن",
-      "Dark(theme switcher)(aria-label)": "تیره",
-      "System(theme switcher)(aria-label)": "سیستم",
-      "Theme(site menu)": "پوسته",
-      "Skip to Content(skip link)": "رفتن به محتوا",
-      "Copy Text(code block)(aria-label)": "کپی متن",
-      "Copied Text(code block)(aria-label)": "کپی شد",
-      "Copy Anchor Link(heading anchor)(aria-label)": "کپی پیوند",
-      "Copied Anchor Link(heading anchor)(aria-label)": "پیوند کپی شد",
-      "Page Not Found(404 not found page)": "صفحه پیدا نشد",
-      "Back to Home(404 not found page)": "بازگشت به خانه",
-    },
   });
 
 /** The `i18n` prop of the Fumadocs `RootProvider`. */

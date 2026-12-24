@@ -1,18 +1,14 @@
 {
-  "name": "dimah-portfolio",
+  "name": "haikal-portfolio",
   "version": "0.0.0",
   "private": true,
-  "description": "A developer portfolio and public template: projects, work history, a blog, and Markdown for AI agents. Content is Fumadocs MDX. UI is shadcn/ui on Base UI.",
+  "description": "Haikal Ariff Halim's portfolio: video production projects, web application work, work history, and Markdown for AI agents.",
   "license": "MIT",
-  "author": "dimah-kz",
-  "homepage": "https://dimah.dev",
+  "author": "Haikal Ariff Halim",
+  "homepage": "https://haikalariff.com",
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": "^22.15.0 || ^24.0.0 || >=26.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/dimah-kz/dimah-portfolio.git"
   },
   "scripts": {
     "dev": "next dev",

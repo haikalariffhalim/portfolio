@@ -25,7 +25,7 @@ describe("getPosts", () => {
   });
 
   it("gives the fallback author to a post that lists none", () => {
-    const [post] = getPosts([page("a")], {}, { name: "Dimah" });
-    expect(post.authors).toEqual([{ name: "Dimah" }]);
+    const [post] = getPosts([page("a")], {}, { name: "Haikal" });
+    expect(post.authors).toEqual([{ name: "Haikal" }]);
   });
 });

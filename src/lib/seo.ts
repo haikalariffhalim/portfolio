@@ -142,9 +142,9 @@ export function pageMeta(
     openGraph: {
       type: "website",
       locale: localeConfig[locale].ogLocale,
-      alternateLocale: translations
-        .filter((item) => item !== locale)
-        .map((item) => localeConfig[item].ogLocale),
+      alternateLocale: (
+        translations.filter((item) => item !== locale) as Locale[]
+      ).map((item) => localeConfig[item].ogLocale),
       siteName: site.name,
       url: localizePath(path, locale),
       ...(title ? { title } : {}),

@@ -93,11 +93,11 @@ html > body[data-scroll-locked] {
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  /* Accent sampled from public/avatar.png. Decorative: dots, marks, selection. */
-  --brand: oklch(0.71 0.146 94);
-  --brand-foreground: oklch(0.21 0.04 94);
+  /* Accent sampled from the red behind public/avatar.png. Decorative: dots, marks, selection. */
+  --brand: oklch(0.58 0.22 25);
+  --brand-foreground: oklch(0.98 0.01 25);
   /* The accent as text: dark enough for 4.5:1 on the background. */
-  --brand-text: oklch(0.53 0.11 86);
+  --brand-text: oklch(0.5 0.2 25);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -124,9 +124,9 @@ html > body[data-scroll-locked] {
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --brand: oklch(0.8 0.15 94);
-  --brand-foreground: oklch(0.21 0.04 94);
-  --brand-text: oklch(0.84 0.14 94);
+  --brand: oklch(0.72 0.19 25);
+  --brand-foreground: oklch(0.2 0.03 25);
+  --brand-text: oklch(0.8 0.16 25);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);

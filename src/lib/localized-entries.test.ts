@@ -21,7 +21,6 @@ describe("localizedEntries", () => {
         description: "A starter.",
         order: 1,
       }),
-      entry("starter.fa.yaml", { description: "یک استارتر." }),
       entry("toolkit.yaml", { name: "toolkit", description: "A toolkit." }),
     ],
     { base, translation, dir: "content/projects" },
@@ -37,19 +36,6 @@ describe("localizedEntries", () => {
         slug: "toolkit",
       },
     ]);
-  });
-
-  it("lays a translation over the default file", () => {
-    expect(read("fa")[0]).toEqual({
-      name: "starter",
-      description: "یک استارتر.",
-      order: 1,
-      slug: "starter",
-    });
-  });
-
-  it("falls back to the default file without a translation", () => {
-    expect(read("fa")[1]?.description).toBe("A toolkit.");
   });
 
   it("names the file in a validation error", () => {

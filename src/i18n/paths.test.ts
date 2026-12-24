@@ -6,11 +6,6 @@ describe("localizePath", () => {
     expect(localizePath("/", "en")).toBe("/");
     expect(localizePath("/blog/post", "en")).toBe("/blog/post");
   });
-
-  it("prefixes every other language", () => {
-    expect(localizePath("/", "fa")).toBe("/fa");
-    expect(localizePath("/projects", "fa")).toBe("/fa/projects");
-  });
 });
 
 describe("splitLocalePath", () => {
@@ -23,11 +18,6 @@ describe("splitLocalePath", () => {
   });
 
   it("reads a prefix and returns the path without it", () => {
-    expect(splitLocalePath("/fa")).toEqual({ locale: "fa", path: "/" });
-    expect(splitLocalePath("/fa/blog/post")).toEqual({
-      locale: "fa",
-      path: "/blog/post",
-    });
     expect(splitLocalePath("/en/projects")).toEqual({
       locale: "en",
       path: "/projects",
@@ -42,7 +32,7 @@ describe("splitLocalePath", () => {
   });
 
   it("is the inverse of localizePath", () => {
-    for (const locale of ["en", "fa"] as const) {
+    for (const locale of ["en"] as const) {
       for (const path of ["/", "/projects", "/blog/tags/x"]) {
         expect(splitLocalePath(localizePath(path, locale))).toEqual({
           locale,
