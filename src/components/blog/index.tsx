@@ -26,7 +26,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { ComponentProps, ReactNode } from "react";
 import type { BlogAuthor, BlogPost, BlogTag } from "@/lib/blog";
 import { TOCProvider } from "@/components/toc";
-import { BlogPanel } from "./panel";
+import { BlogTOC, BlogTOCBar } from "./panel";
 
 /* -------------------------------------------------------------------------- */
 /* Lists                                                                      */
@@ -180,9 +180,7 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
     <article
       {...props}
       className={cn(
-        "mx-auto flex w-full max-w-(--fd-layout-width) flex-col gap-10 px-4 pt-12 sm:pt-16",
-        // room for the floating panel
-        toc ? "pb-32" : "pb-16",
+        "mx-auto flex w-full max-w-(--fd-layout-width) min-w-0 flex-col gap-10 px-4 pt-12 pb-16 sm:pt-16 xl:col-start-2",
         className,
       )}
     />
@@ -191,8 +189,13 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
 
   return (
     <TOCProvider toc={toc}>
-      {article}
-      <BlogPanel />
+      <div className="flex w-full flex-col">
+        <BlogTOCBar />
+        <div className="grid w-full xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--fd-layout-width))_minmax(0,1fr)]">
+          {article}
+          <BlogTOC />
+        </div>
+      </div>
     </TOCProvider>
   );
 }
